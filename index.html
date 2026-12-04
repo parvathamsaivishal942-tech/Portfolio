@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parvatham Saivishal | Java Full-Stack Developer</title>
+<meta name="description" content="Parvatham Saivishal, Java Full-Stack Developer and B.Tech IT student at CMR Engineering College. Spring Boot, MySQL, React. Skills, projects, education and contact details.">
+
+<!-- Link preview when shared on LinkedIn / WhatsApp -->
+<meta property="og:title" content="Parvatham Saivishal | Java Full-Stack Developer">
+<meta property="og:description" content="Java Full-Stack Developer building tested, reliable web applications with Spring Boot, MySQL and React.">
+<meta property="og:image" content="photo.jpg">
+<meta property="og:type" content="profile">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2338bdf8'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%230f172a'>PS</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+    --bg-1:#0f172a;
+    --bg-2:#1e293b;
+    --accent:#38bdf8;
+    --accent-dark:#0ea5e9;
+    --text:#f8fafc;
+    --text-muted:#cbd5e1;
+    --text-soft:#94a3b8;
+    --glass:rgba(255,255,255,0.08);
+    --glass-strong:rgba(255,255,255,0.12);
+    --border:rgba(255,255,255,0.12);
+    --success:#4ade80;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', system-ui, sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg, var(--bg-1), var(--bg-2));
+    color:var(--text);
+    padding:30px 16px;
+    overflow-x:hidden;
+    position:relative;
+}
+
+a{ color:inherit; }
+
+:focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:3px;
+    border-radius:6px;
+}
+
+/* Animated background */
+.bg-circle{
+    position:fixed;
+    border-radius:50%;
+    background:rgba(56,189,248,0.07);
+    animation:float 8s infinite ease-in-out;
+    pointer-events:none;
+    z-index:0;
+}
+.circle1{ width:220px; height:220px; top:10%; left:8%; }
+.circle2{ width:180px; height:180px; bottom:8%; right:10%; animation-duration:10s; }
+
+@keyframes float{
+    0%, 100%{ transform:translateY(0); }
+    50%{ transform:translateY(-30px); }
+}
+
+/* Card */
+.card{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:960px;
+    background:var(--glass);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    border-radius:30px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+    border:1px solid var(--border);
+    animation:fadeIn 1s ease both;
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:translateY(40px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+/* Left column */
+.left{
+    flex:0 0 35%;
+    background:rgba(0,0,0,0.22);
+    text-align:center;
+    padding:40px 28px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.profile-img{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    border:5px solid var(--accent);
+    object-fit:cover;
+    transition:transform 0.5s;
+    box-shadow:0 0 30px rgba(56,189,248,0.5);
+}
+.profile-img:hover{ transform:scale(1.06); }
+
+.name{
+    margin-top:20px;
+    font-size:28px;
+    font-weight:600;
+    line-height:1.25;
+}
+
+.role{
+    color:var(--accent);
+    margin-top:6px;
+    font-size:18px;
+    font-weight:500;
+}
+
+.status{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:14px;
+    padding:6px 14px;
+    border-radius:999px;
+    background:rgba(74,222,128,0.12);
+    border:1px solid rgba(74,222,128,0.35);
+    color:var(--success);
+    font-size:13px;
+    font-weight:500;
+}
+.status-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--success);
+    animation:pulse 2s infinite;
+}
+@keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(74,222,128,0.6); }
+    70%{ box-shadow:0 0 0 8px rgba(74,222,128,0); }
+    100%{ box-shadow:0 0 0 0 rgba(74,222,128,0); }
+}
+
+.highlight{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+    padding:6px 14px;
+    border-radius:999px;
+    background:rgba(251,191,36,0.12);
+    border:1px solid rgba(251,191,36,0.4);
+    color:#fbbf24;
+    font-size:13px;
+    font-weight:600;
+}
+
+.contact{
+    list-style:none;
+    margin-top:28px;
+    width:100%;
+    text-align:left;
+}
+.contact li{ margin:10px 0; }
+.contact a,
+.contact span{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--text-muted);
+    font-size:14px;
+    text-decoration:none;
+    overflow-wrap:anywhere;
+    transition:color 0.3s;
+}
+.contact a:hover{ color:var(--accent); }
+.contact .email{ display:inline; }
+.contact i{
+    flex:0 0 34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+    background:var(--glass-strong);
+    color:var(--accent);
+    font-size:14px;
+}
+
+/* Buttons */
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-top:26px;
+    width:100%;
+}
+.btn{
+    flex:1 1 130px;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    padding:11px 16px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+    transition:transform 0.3s, background 0.3s, color 0.3s;
+}
+.btn:hover{ transform:translateY(-3px); }
+.btn-primary{ background:var(--accent); color:var(--bg-1); }
+.btn-primary:hover{ background:var(--accent-dark); }
+.btn-outline{ border:1px solid var(--accent); color:var(--accent); }
+.btn-outline:hover{ background:var(--accent); color:var(--bg-1); }
+
+/* Social icons */
+.social-icons{
+    margin-top:24px;
+    display:flex;
+    justify-content:center;
+    gap:16px;
+}
+.social-icons a{
+    width:46px;
+    height:46px;
+    background:var(--glass-strong);
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    text-decoration:none;
+    transition:transform 0.4s, background 0.4s, color 0.4s;
+}
+.social-icons a:hover{
+    transform:translateY(-6px);
+    background:var(--accent);
+    color:var(--bg-1);
+}
+
+/* Right column */
+.right{
+    flex:1;
+    padding:40px;
+    min-width:0;
+}
+
+.section + .section{ margin-top:30px; }
+
+.section h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--accent);
+    font-size:20px;
+    font-weight:600;
+    margin-bottom:15px;
+    border-bottom:2px solid rgba(255,255,255,0.15);
+    padding-bottom:8px;
+}
+.section h2 i{ font-size:17px; }
+
+.about{
+    line-height:1.8;
+    color:var(--text-muted);
+}
+.about strong{ color:var(--text); font-weight:500; }
+
+/* Skills */
+.skill-group + .skill-group{ margin-top:14px; }
+.skill-group h3{
+    font-size:13px;
+    font-weight:500;
+    color:var(--text-soft);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:8px;
+}
+.skills{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+.skill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--accent);
+    color:var(--bg-1);
+    padding:8px 16px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:600;
+    transition:transform 0.3s;
+}
+.skill:hover{ transform:scale(1.07); }
+.skill.secondary{
+    background:transparent;
+    color:var(--accent);
+    border:1px solid var(--accent);
+}
+
+/* Info boxes (education + projects) */
+.info-box{
+    background:var(--glass);
+    border:1px solid transparent;
+    padding:18px 20px;
+    border-radius:15px;
+    transition:transform 0.3s, border-color 0.3s;
+}
+.info-box + .info-box{ margin-top:14px; }
+.info-box:hover{
+    transform:translateX(8px);
+    border-color:rgba(56,189,248,0.4);
+}
+.info-box-head{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:4px 12px;
+}
+.info-box h3{
+    font-size:17px;
+    font-weight:600;
+}
+.info-box .meta{
+    color:var(--text-soft);
+    font-size:13px;
+}
+.info-box p{
+    color:var(--text-muted);
+    font-size:14px;
+    line-height:1.7;
+    margin-top:4px;
+}
+
+.tags{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:10px;
+}
+.tags li{
+    font-size:12px;
+    padding:3px 10px;
+    border-radius:6px;
+    background:rgba(56,189,248,0.12);
+    color:var(--accent);
+}
+
+.project-links{
+    display:flex;
+    gap:16px;
+    margin-top:12px;
+}
+.project-links a{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    font-weight:500;
+    color:var(--accent);
+    text-decoration:none;
+}
+.project-links a:hover{ text-decoration:underline; }
+
+.points{
+    margin-top:8px;
+    padding-left:18px;
+    color:var(--text-muted);
+    font-size:14px;
+    line-height:1.7;
+}
+.points li + li{ margin-top:4px; }
+.points li::marker{ color:var(--accent); }
+
+.stats{
+    list-style:none;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+    margin-top:14px;
+}
+.stats li{
+    text-align:center;
+    padding:10px 6px;
+    border-radius:12px;
+    background:rgba(56,189,248,0.08);
+    border:1px solid rgba(56,189,248,0.25);
+}
+.stats strong{
+    display:block;
+    font-size:22px;
+    font-weight:700;
+    color:var(--accent);
+    line-height:1.2;
+}
+.stats span{
+    font-size:12px;
+    color:var(--text-soft);
+}
+
+.award{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    background:linear-gradient(135deg, rgba(251,191,36,0.12), rgba(255,255,255,0.06));
+    border-color:rgba(251,191,36,0.35);
+}
+.award:hover{ border-color:rgba(251,191,36,0.7); }
+.award > div:last-child{ flex:1; min-width:0; }
+.award-icon{
+    flex:0 0 48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    background:rgba(251,191,36,0.18);
+    color:#fbbf24;
+    font-size:22px;
+}
+.award .score{ margin:6px 0 4px; }
+.score.gold{
+    background:rgba(251,191,36,0.15);
+    color:#fbbf24;
+}
+
+.score{
+    display:inline-block;
+    margin-top:8px;
+    padding:3px 10px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:600;
+    background:rgba(74,222,128,0.12);
+    color:var(--success);
+}
+
+/* Responsive */
+@media (max-width:850px){
+    .card{ flex-direction:column; }
+    .left{ flex-basis:auto; }
+    .contact{ max-width:340px; }
+    .actions{ max-width:340px; }
+}
+
+@media (max-width:480px){
+    .right{ padding:28px 20px; }
+    .left{ padding:32px 20px; }
+    .name{ font-size:24px; }
+    .card{ border-radius:22px; }
+    .award-icon{ display:none; }
+}
+
+/* Respect users who turn off animations */
+@media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{
+        animation:none !important;
+        transition:none !important;
+    }
+}
+
+/* Clean output when an interviewer prints the page or saves it as PDF */
+@media print{
+    body{ background:#fff; color:#000; padding:0; display:block; }
+    .bg-circle, .social-icons, .actions, .status-dot{ display:none; }
+    .card{ box-shadow:none; border:none; backdrop-filter:none; background:#fff; max-width:none; }
+    .left{ background:#f1f5f9; }
+    .name, .info-box h3{ color:#000; }
+    .contact a, .contact span, .about, .info-box p, .info-box .meta{ color:#333; }
+    .profile-img{ box-shadow:none; }
+    .info-box{ background:#f8fafc; break-inside:avoid; }
+    .points{ color:#333; }
+    .stats li{ background:#fff; border-color:#cbd5e1; }
+    .stats strong{ color:#0369a1; }
+    .score, .score.gold{ background:none; color:#000; padding:0; }
+    .award{ background:#fffbeb; border-color:#fcd34d; }
+    .highlight{ color:#92400e; background:none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-circle circle1" aria-hidden="true"></div>
+<div class="bg-circle circle2" aria-hidden="true"></div>
+
+<main class="card">
+
+    <!-- Left side -->
+    <aside class="left">
+
+        <img src="photo.jpg" class="profile-img" width="160" height="160"
+             alt="Portrait of Parvatham Saivishal">
+
+        <h1 class="name">Parvatham Saivishal</h1>
+        <p class="role">Java Full-Stack Developer</p>
+
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to internships</p>
+        <p class="highlight"><i class="fa-solid fa-trophy" aria-hidden="true"></i> SIH 2024 Winner</p>
+
+        <ul class="contact">
+            <li>
+                <a href="mailto:parvathamsaivishal942@gmail.com">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    <span class="email">parvathamsaivishal942<wbr>@gmail.com</span>
+                </a>
+            </li>
+            <li>
+                <a href="tel:+918309620938">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    +91 83096 20938
+                </a>
+            </li>
+            <li>
+                <span>
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    Telangana, India
+                </span>
+            </li>
+        </ul>
+
+        <div class="actions">
+            <a class="btn btn-primary" href="mailto:parvathamsaivishal942@gmail.com?subject=Opportunity%20for%20Parvatham%20Saivishal">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Hire Me
+            </a>
+            <!-- TODO: put your resume PDF next to this file as resume.pdf, then uncomment:
+            <a class="btn btn-outline" href="resume.pdf" download>
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+            </a>
+            -->
+        </div>
+
+        <nav class="social-icons" aria-label="Social profiles">
+            <a href="https://github.com/parvathamsaivishal942-tech" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <i class="fab fa-github" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/parvatham-saivishal-487022392/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <i class="fab fa-linkedin" aria-hidden="true"></i>
+            </a>
+        </nav>
+
+    </aside>
+
+    <!-- Right side -->
+    <div class="right">
+
+        <section class="section" aria-labelledby="about-title">
+            <h2 id="about-title"><i class="fa-solid fa-user" aria-hidden="true"></i> About Me</h2>
+            <p class="about">
+                I'm a <strong>B.Tech Information Technology student</strong> (CGPA 8.23) who builds
+                full-stack web applications with <strong>Java, Spring Boot and MySQL</strong> on the
+                back end and HTML, CSS, JavaScript and React on the front end. I care about
+                <strong>correctness and testing</strong>: handling concurrent requests safely, writing
+                automated tests and documenting why the code is built the way it is. I'm looking for
+                an opportunity to learn from a strong team and contribute to real products.
+            </p>
+        </section>
+
+        <section class="section" aria-labelledby="achievements-title">
+            <h2 id="achievements-title"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Achievements &amp; Certifications</h2>
+
+            <article class="info-box award">
+                <div class="award-icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+                <div>
+                    <div class="info-box-head">
+                        <h3>Smart India Hackathon 2024 – Winner</h3>
+                        <span class="meta">2024</span>
+                    </div>
+                    <span class="score gold">National level · Certificate of Achievement</span>
+                    <p>
+                        Won the national-level Smart India Hackathon 2024 as part of a student
+                        development team. Contributed to problem analysis, technical development and
+                        implementation of the winning solution.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <section class="section" aria-labelledby="skills-title">
+            <h2 id="skills-title"><i class="fa-solid fa-code" aria-hidden="true"></i> Skills</h2>
+
+            <div class="skill-group">
+                <h3>Programming Languages</h3>
+                <ul class="skills">
+                    <li class="skill"><i class="fab fa-java" aria-hidden="true"></i>Java</li>
+                    <li class="skill"><i class="fab fa-python" aria-hidden="true"></i>Python</li>
+                </ul>
+            </div>
+
+            <div class="skill-group">
+                <h3>Frameworks &amp; Libraries</h3>
+                <ul class="skills">
+                    <li class="skill"><i class="fa-solid fa-leaf" aria-hidden="true"></i>Spring Boot</li>
+                    <li class="skill"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Spring Security</li>
+                    <li class="skill"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>JPA</li>
+                    <li class="skill"><i class="fa-solid fa-code-branch" aria-hidden="true"></i>Flyway</li>
+                    <li class="skill"><i class="fab fa-react" aria-hidden="true"></i>React</li>
+                </ul>
+            </div>
+
+            <div class="skill-group">
+                <h3>Web Technologies &amp; Database</h3>
+                <ul class="skills">
+                    <li class="skill"><i class="fab fa-html5" aria-hidden="true"></i>HTML</li>
+                    <li class="skill"><i class="fab fa-css3-alt" aria-hidden="true"></i>CSS</li>
+                    <li class="skill"><i class="fab fa-js" aria-hidden="true"></i>JavaScript</li>
+                    <li class="skill"><i class="fa-solid fa-database" aria-hidden="true"></i>MySQL</li>
+                </ul>
+            </div>
+
+            <div class="skill-group">
+                <h3>Core Concepts</h3>
+                <ul class="skills">
+                    <li class="skill secondary">Object-Oriented Programming</li>
+                    <li class="skill secondary">DBMS</li>
+                    <li class="skill secondary">Data Structures &amp; Algorithms</li>
+                </ul>
+            </div>
+
+            <div class="skill-group">
+                <h3>Tools</h3>
+                <ul class="skills">
+                    <li class="skill secondary"><i class="fab fa-git-alt" aria-hidden="true"></i>Git</li>
+                    <li class="skill secondary"><i class="fab fa-github" aria-hidden="true"></i>GitHub</li>
+                    <li class="skill secondary"><i class="fa-solid fa-code" aria-hidden="true"></i>VS Code</li>
+                    <li class="skill secondary"><i class="fa-solid fa-moon" aria-hidden="true"></i>Eclipse</li>
+                    <li class="skill secondary"><i class="fa-solid fa-server" aria-hidden="true"></i>Apache Tomcat</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="projects-title">
+            <h2 id="projects-title"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Projects</h2>
+
+            <article class="info-box">
+                <div class="info-box-head">
+                    <h3>Lab Slot Booking System</h3>
+                </div>
+                <p>
+                    A role-based lab booking platform for students, colleges and an admin, letting
+                    B.Tech students find labs at other colleges and book available slots.
+                </p>
+                <ul class="points">
+                    <li>College approval, college-managed labs and requests, lab archiving, and a
+                        student report-and-block workflow.</li>
+                    <li>Row locking in a fixed order keeps simultaneous bookings, cancellations and
+                        blocks correct, verified on MySQL.</li>
+                    <li>Schema changes managed with Flyway migrations; access control with Spring Security.</li>
+                </ul>
+                <ul class="stats">
+                    <li><strong>149</strong><span>automated tests</span></li>
+                    <li><strong>93%</strong><span>test coverage</span></li>
+                    <li><strong>32</strong><span>design decisions documented</span></li>
+                </ul>
+                <ul class="tags">
+                    <li>Java</li>
+                    <li>Spring Boot</li>
+                    <li>Spring Security</li>
+                    <li>JPA</li>
+                    <li>MySQL</li>
+                    <li>Flyway</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://github.com/parvathamsaivishal942-tech/LabSlotBookingSystem" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github" aria-hidden="true"></i> Code
+                    </a>
+                </div>
+            </article>
+
+            <article class="info-box">
+                <div class="info-box-head">
+                    <h3>Personal Portfolio Website</h3>
+                </div>
+                <p>
+                    A responsive single-page portfolio and resume card, hand-built with HTML and CSS
+                    and no frameworks, presenting my skills, projects, achievements and education.
+                </p>
+                <ul class="points">
+                    <li>Glassmorphism design with a two-column layout that collapses to a single
+                        column on phones, without horizontal scrolling on any screen size.</li>
+                    <li>Accessible markup: semantic sections, alt text, labelled icon links, visible
+                        keyboard focus and support for reduced-motion settings.</li>
+                    <li>Print stylesheet that turns the page into a clean white resume when printed
+                        or saved as PDF; profile photo optimised from 1.7&nbsp;MB to 18&nbsp;KB.</li>
+                </ul>
+                <ul class="stats">
+                    <li><strong>3</strong><span>layouts: desktop, mobile, print</span></li>
+                    <li><strong>99%</strong><span>smaller image size</span></li>
+                    <li><strong>0</strong><span>frameworks or build tools</span></li>
+                </ul>
+                <ul class="tags">
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>Responsive Design</li>
+                    <li>Accessibility</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://github.com/parvathamsaivishal942-tech/Portfolio" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github" aria-hidden="true"></i> Code
+                    </a>
+                </div>
+            </article>
+
+            <!-- TODO: add 2-3 more projects by copying this block:
+            <article class="info-box">
+                <div class="info-box-head">
+                    <h3>Project Name</h3>
+                </div>
+                <p>What it does, and one specific result or feature you're proud of.</p>
+                <ul class="tags">
+                    <li>React</li>
+                    <li>API</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://github.com/..." target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github" aria-hidden="true"></i> Code
+                    </a>
+                    <a href="https://..." target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo
+                    </a>
+                </div>
+            </article>
+            -->
+        </section>
+
+        <section class="section" aria-labelledby="education-title">
+            <h2 id="education-title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education</h2>
+
+            <article class="info-box">
+                <div class="info-box-head">
+                    <h3>B.Tech in Information Technology</h3>
+                    <span class="meta">2023 – 2027 (Expected)</span>
+                </div>
+                <p>CMR Engineering College, Hyderabad</p>
+                <span class="score">CGPA: 8.23 / 10</span>
+            </article>
+
+            <article class="info-box">
+                <div class="info-box-head">
+                    <h3>Intermediate (Class XII)</h3>
+                    <span class="meta">2023</span>
+                </div>
+                <p>Balapur Narayana Junior College, Hyderabad</p>
+                <span class="score">Percentage: 92.4%</span>
+            </article>
+
+            <article class="info-box">
+                <div class="info-box-head">
+                    <h3>Secondary School Certificate (Class X)</h3>
+                    <span class="meta">2021</span>
+                </div>
+                <p>Sri Sai Grammar High School</p>
+                <span class="score">GPA: 10 / 10</span>
+            </article>
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>
